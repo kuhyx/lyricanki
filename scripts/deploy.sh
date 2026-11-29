@@ -126,7 +126,7 @@ main() {
     local pack before
     pack="$(resolve_pack)" || die "pack $PACK_NAME not found (see tools/pack_builder/README.md)"
     command -v adb >/dev/null 2>&1 || die "adb not found"
-    adb devices | grep -q "^${SERIAL}[[:space:]]*device$" || die "phone $SERIAL not connected"
+    adb devices | grep -q "^${SERIAL}[[:space:]]*device$" || { echo "deploy: phone $SERIAL not connected; skipping" >&2; exit 0; }
     sync_live_checkout
 
     before="$(last_update)"
